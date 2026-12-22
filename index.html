@@ -68,9 +68,15 @@ blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:1px solid #a67c3d;fo
 .otvori{display:block;text-align:center;background:#1f140d;color:#fbf1e3;text-decoration:none;font-weight:400;font-size:19px;padding:17px 24px;margin:30px 0}
 .otvori:hover{background:#3a2719}a:focus-visible,button:focus-visible{outline:2px solid #a67c3d;outline-offset:4px}
 .sitno{font-size:16px;color:#5b4838}
+button.otvori{width:100%;font-family:inherit;border:0;cursor:pointer;line-height:1.65}
+.otvori{margin:30px 0 14px}.drugo{margin:0 0 16px;background:none!important;color:#1f140d;box-shadow:inset 0 0 0 1px #a67c3d}.drugo:hover{box-shadow:inset 0 0 0 2px #a67c3d}
+form{padding-top:12px;scroll-margin-top:16px}label{display:block;margin-bottom:22px;font-weight:400}
+input,textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;font:inherit;font-weight:300;color:inherit;background:#fff;border:1px solid #8d7760;border-radius:0;resize:vertical}input:focus,textarea:focus{outline:2px solid #a67c3d;outline-offset:1px}
+.greska{color:#9c2413;font-weight:400}.posle{border-left:1px solid #a67c3d;padding-left:20px;margin:20px 0 30px;overflow-wrap:anywhere}
+.kopiraj{background:none;border:0;padding:6px 0;font:inherit;font-weight:400;color:inherit;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 [hidden]{display:none}
 @media(max-width:899px){body{font-size:20px}blockquote{font-size:23px}.sitno{font-size:17px}.jezik button{font-size:17px}}
-@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slika{height:100vh;position:sticky;top:0}main{padding:44px clamp(40px,5vw,80px) 70px;align-self:center}.otvori{display:inline-block;padding:16px 44px}}
+@media(min-width:900px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slika{height:100vh;position:sticky;top:0}main{padding:44px clamp(40px,5vw,80px) 70px;align-self:center}}
 </style></head><body>
 <div class="slika"><img src="poklon/detalj.jpg" alt=""></div>
 <main>
@@ -81,8 +87,8 @@ blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:1px solid #a67c3d;fo
 <p>Ovo je ogledni primer. Zamisli da je neko napisao ovo:</p>
 <blockquote>Moj deda Radomir svake godine za slavu okupi sve u Topoli. Seče kolač, a svako dete sme da ga okrene. Kaže: „Dok se kolač okreće, kuća stoji.“ Uvek broji ko je došao i svaki put pogreši za jednog. Želimo da čuje da smo svi tu zbog njega, i mi iz Beča i Ciriha.</blockquote>
 <p>Zato na stranici vidiš slavski kolač, sveću i vino, a u pesmi deda broji goste. Za svadbu ili rođendan sve bi izgledalo drugačije.</p>
-<a class="otvori" href="poklon/">Otvori poklon</a>
-<p>Kad pogledaš i poslušaš, javi iskreno onome ko ti je poslao link: šta ti se dopada, šta ti smeta i koliko bi za ovakav poklon dao ili dala?</p>
+<a class="otvori" href="poklon/" target="_blank" rel="noopener">Otvori poklon</a>
+<button class="otvori drugo" type="button" aria-expanded="false" aria-controls="f-sr">Daj svoje mišljenje</button><p class="sitno">Poklon se otvara u novom prozoru. Kad ga pogledaš i poslušaš, vrati se ovde i reci iskreno šta misliš. Traje oko jedan minut.</p><form id="f-sr" hidden novalidate data-predmet="Mišljenje o poklonu"><label>Šta ti se dopada?<textarea rows=3 data-p="Šta ti se dopada?" autocomplete="off"></textarea></label><label>Šta ti smeta ili nedostaje?<textarea rows=3 data-p="Šta ti smeta ili nedostaje?" autocomplete="off"></textarea></label><label>Koliko bi za ovakav poklon dao ili dala?<input type=text data-p="Koliko bi za ovakav poklon dao ili dala?" autocomplete="off"></label><label>Tvoje ime (nije obavezno)<input type=text data-p="Tvoje ime (nije obavezno)" autocomplete="off"></label><p class="greska" role="alert" hidden>Odgovori bar na jedno pitanje.</p><button class="otvori" type="submit">Pošalji</button><div class="posle" role="status" hidden><p>Sad se otvara tvoja pošta sa gotovom porukom. Pritisni još jednom „Pošalji“ i to je sve. Hvala ti! Ako se pošta ne otvori, kopiraj odgovor i pošalji ga na srcepamti.rs@gmail.com ili onome ko ti je poslao link.</p><button class="kopiraj" type="button" data-gotovo="Kopirano">Kopiraj odgovor</button></div></form>
 <p class="sitno">Porodica i priča su izmišljene. Muzika i slike su napravljene uz pomoć veštačke inteligencije.</p>
 </article>
 <article id="de" lang="de-CH" hidden>
@@ -91,8 +97,8 @@ blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:1px solid #a67c3d;fo
 <p>Das hier ist ein Muster. Stell dir vor, jemand hat das geschrieben:</p>
 <blockquote>Mein Grossvater Radomir holt jedes Jahr zur Slava alle nach Topola. Er schneidet das Festbrot an und lässt jedes Kind daran drehen. Er sagt: «Solange sich das Brot dreht, steht das Haus.» Immer zählt er, wer gekommen ist, und jedes Mal verzählt er sich um einen. Er soll hören, dass wir alle seinetwegen da sind, auch wir aus Wien und Zürich.</blockquote>
 <p>Darum siehst du auf der Seite das Festbrot, die Kerze und den Wein, und im Lied zählt der Grossvater die Gäste. Für eine Hochzeit oder einen Geburtstag sähe alles anders aus. Die Slava ist das Fest des Schutzheiligen einer serbischen Familie.</p>
-<a class="otvori" href="poklon/">Geschenk öffnen</a>
-<p>Wenn du es angeschaut und angehört hast, sag der Person, die dir den Link geschickt hat, ehrlich: Was gefällt dir, was stört dich, und wie viel würdest du für so ein Geschenk zahlen?</p>
+<a class="otvori" href="poklon/" target="_blank" rel="noopener">Geschenk öffnen</a>
+<button class="otvori drugo" type="button" aria-expanded="false" aria-controls="f-de">Sag deine Meinung</button><p class="sitno">Das Geschenk öffnet sich in einem neuen Fenster. Wenn du es angeschaut und angehört hast, komm hierher zurück und sag ehrlich, was du denkst. Es dauert etwa eine Minute.</p><form id="f-de" hidden novalidate data-predmet="Meinung zum Geschenk"><label>Was gefällt dir?<textarea rows=3 data-p="Was gefällt dir?" autocomplete="off"></textarea></label><label>Was stört dich oder fehlt dir?<textarea rows=3 data-p="Was stört dich oder fehlt dir?" autocomplete="off"></textarea></label><label>Wie viel würdest du für so ein Geschenk zahlen?<input type=text data-p="Wie viel würdest du für so ein Geschenk zahlen?" autocomplete="off"></label><label>Dein Name (freiwillig)<input type=text data-p="Dein Name (freiwillig)" autocomplete="off"></label><p class="greska" role="alert" hidden>Beantworte bitte mindestens eine Frage.</p><button class="otvori" type="submit">Senden</button><div class="posle" role="status" hidden><p>Jetzt öffnet sich dein Mailprogramm mit der fertigen Nachricht. Tippe dort noch einmal auf «Senden», dann ist alles erledigt. Danke! Falls sich nichts öffnet, kopiere die Antwort und schick sie an srcepamti.rs@gmail.com oder an die Person, die dir den Link geschickt hat.</p><button class="kopiraj" type="button" data-gotovo="Kopiert">Antwort kopieren</button></div></form>
 <p class="sitno">Familie und Geschichte sind erfunden. Musik und Bilder sind mit Hilfe künstlicher Intelligenz entstanden.</p>
 </article>
 </main>
@@ -100,6 +106,13 @@ blockquote{margin:30px 0;padding:4px 0 4px 22px;border-left:1px solid #a67c3d;fo
 const dugmad=document.querySelectorAll('[data-j]');
 const jezik=j=>{dugmad.forEach(d=>{const on=d.dataset.j===j;d.setAttribute('aria-pressed',on);document.getElementById(d.dataset.j).hidden=!on});document.documentElement.lang=j==='de'?'de-CH':'sr-Latn'};
 dugmad.forEach(d=>d.addEventListener('click',()=>{jezik(d.dataset.j);history.replaceState(null,'','#'+d.dataset.j)}));
+document.querySelectorAll('form').forEach(f=>{
+const o=document.querySelector(`[aria-controls="${f.id}"]`),g=f.querySelector('.greska'),p=f.querySelector('.posle'),k=f.querySelector('.kopiraj');
+const tekst=()=>[...f.querySelectorAll('[data-p]')].filter(x=>x.value.trim()).map(x=>x.dataset.p+'\r\n'+x.value.trim()).join('\r\n\r\n');
+o.addEventListener('click',()=>{f.hidden=!f.hidden;o.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)f.scrollIntoView({behavior:'smooth'})});
+f.addEventListener('submit',e=>{e.preventDefault();const t=tekst();g.hidden=!!t;p.hidden=!t;if(t)location.href='mailto:srcepamti.rs@gmail.com?subject='+encodeURIComponent(f.dataset.predmet)+'&body='+encodeURIComponent(t)});
+k.addEventListener('click',async()=>{const s=k.textContent;try{await navigator.clipboard.writeText(tekst());k.textContent=k.dataset.gotovo;setTimeout(()=>k.textContent=s,2500)}catch{}});
+});
 if(location.hash==='#de')jezik('de');
 </script>
 </body></html>
