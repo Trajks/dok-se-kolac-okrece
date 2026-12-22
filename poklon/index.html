@@ -78,11 +78,10 @@ h1 i,h2{font-style:italic}
 .red{display:block;transition:color .5s,text-shadow .7s}
 .pesma,.nastavak,.pdf{transition:background-color 1.2s,color 1.2s}
 .par{transition:background-color 1.2s}.peva .par{background:var(--noc)}.peva .pesma,.peva .nastavak{background:var(--noc);color:#fbf1e3}
-.peva .red{color:#fbf1e385}.peva.ceka .red{color:#fbf1e3c0}
-.peva .red.sad{color:#fbf1e3b8}
+.peva .red{color:#fbf1e394}.peva.ceka .red{color:#fbf1e3c0}
 .rec{transition:color .28s,text-shadow .4s}
-.peva .pre{color:#d9b679}.peva .posle1{color:#efcf95}.peva .posle2{color:#d9b679}
-.peva .rec-sad{color:#fff0cf;text-shadow:0 0 14px #ffc05ccc,0 0 38px #ff9a2ea6,0 0 70px #ff8a1c66}
+/* deblje preko konture, da se red ne pomera */
+.peva .rec-sad{color:#ffe7b3;-webkit-text-stroke:.045em currentColor;text-shadow:0 0 14px #ffc05ccc,0 0 38px #ff9a2ea6,0 0 70px #ff8a1c66}
 .traka{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px max(20px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:#1c0e08;color:var(--svetla)}
 .traka[hidden],.nazad[hidden]{display:none}.traka::before{content:"";position:absolute;left:0;top:0;height:2px;width:var(--tok,0);background:#e0b36a}
 .traka svg{display:block;width:44px;height:44px}.ime{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:italic 300 20px/1.3 Newsreader,serif}.traka .nazad{font-size:16px;padding:8px 0;white-space:nowrap}.gore{margin-right:-8px}footer{padding-bottom:110px!important}
@@ -145,11 +144,9 @@ const t=d.querySelector('span'),k=d.querySelector('.tok'),redovi=[...document.qu
 // red ostaje osvetljen do sledećeg, osim kad je pauza u pevanju duga
 redovi.forEach((r,i)=>{const n=redovi[i+1];r.kraj=n&&n.od-r.do<3?n.od:r.do+1});
 const mirno=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const reci=[...document.querySelectorAll('.rec')].map(el=>({el,od:+el.dataset.od,red:redovi.findIndex(r=>r.el===el.parentNode)}));
-// prethodna reč, reč koja se peva i dve sledeće; preko duge pauze ne prelazimo
-const KL=['pre','rec-sad','posle1','posle2'];let recSad=-1;
-const osvetli=i=>{if(i===recSad)return;recSad=i;reci.forEach(w=>w.el.classList.remove(...KL));if(i<0)return;
-KL.forEach((c,n)=>{const w=reci[i+n-1];if(w&&Math.abs(w.od-reci[i].od)<6)w.el.classList.add(c)})};
+const reci=[...document.querySelectorAll('.rec')].map(el=>({el,od:+el.dataset.od}));
+let recSad=-1;
+const osvetli=i=>{if(i===recSad)return;if(recSad>=0)reci[recSad].el.classList.remove('rec-sad');recSad=i;if(i>=0)reci[i].el.classList.add('rec-sad')};
 let prati=false,sad=null,petlja=0;
 const pusti=()=>a.paused?a.play().catch(()=>{t.textContent='Pokušaj ponovo'}):a.pause();
 const naRed=()=>{const r=sad||redovi.find(r=>r.od>a.currentTime)||redovi[0];if(r)r.el.scrollIntoView({block:'center',behavior:mirno?'auto':'smooth'})};
